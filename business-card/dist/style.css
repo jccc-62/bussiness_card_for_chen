@@ -1,0 +1,364 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Microsoft JhengHei", "微軟正黑體", sans-serif;
+  position: relative;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #181514;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  width: 600px;
+  height: 400px;
+  position: relative;
+  perspective: 1200px;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 35px 8px 35px 8px;
+  cursor: pointer;
+  padding: 3px;
+  background: #1e1716;
+  overflow: hidden;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-border-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: 0;
+  pointer-events: none;
+  background: conic-gradient(
+    transparent 0deg,
+    transparent 280deg,
+    #f7d383 320deg,
+    #ffffff 340deg,
+    #f7d383 360deg
+  );
+  animation: rotateBorder 3s linear infinite;
+}
+
+@keyframes rotateBorder {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===== 正反面基礎樣式與網格背景 ===== */
+.card .front,
+.card .back {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  right: 3px;
+  bottom: 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  
+  /* 晶圓點陣微光網格背景 */
+  background-image: 
+    radial-gradient(rgba(247, 211, 131, 0.12) 1.2px, transparent 1.2px),
+    linear-gradient(145deg, #2c2321 0%, #1a1413 100%);
+  background-size: 24px 24px, 100% 100%; 
+  
+  color: #f7d383;
+  overflow: hidden;
+  z-index: 1;
+  transition: opacity 0.2s ease-in-out;
+}
+
+/* 正面邊框圓角：左上大、右上小 */
+.card .front {
+  border-radius: 32px 6px 32px 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 1;
+}
+
+/* 背面邊框圓角：左右對調（左上小、右上大） */
+.card .back {
+  border-radius: 6px 32px 6px 32px;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  transform: rotateY(180deg);
+  opacity: 0;
+}
+
+.card.is-back .front {
+  display: none;
+  opacity: 0;
+}
+
+.card.is-back .back {
+  display: flex;
+  opacity: 1;
+}
+
+/* ===== 正面內容 ===== */
+.front-front {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 50px;
+  gap: 35px;
+  z-index: 2;
+}
+
+.avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatar-glow {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  right: -6px;
+  bottom: -6px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #f7d383, transparent, #e6a83a);
+  animation: rotateGlow 4s linear infinite;
+  opacity: 0.8;
+}
+
+.front-front img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #f7d383;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  display: block;
+}
+
+.front-text-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.front-text-group .name {
+  font-size: 2.5rem;
+  color: #f7d383;
+  margin: 0 0 4px 0;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.front-title {
+  font-size: 15px;
+  color: #c7a863;
+  margin-bottom: 14px;
+}
+
+.front-tag {
+  display: inline-block;
+  font-size: 12px;
+  color: #2b2220;
+  background: linear-gradient(135deg, #f7d383, #e6a83a);
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(247, 211, 131, 0.3);
+}
+
+/* ===== 背面內容 ===== */
+.back-content {
+  width: 100%;
+  padding: 0 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 2;
+}
+
+.b-name {
+  font-size: 28px;
+  font-weight: bold;
+  color: #f7d383;
+  margin: 0 0 4px 0;
+  white-space: nowrap;
+  display: flex;
+  align-items: baseline;
+}
+
+.b-en {
+  font-size: 15px;
+  font-weight: normal;
+  color: #d4b572;
+  margin-left: 10px;
+}
+
+.title {
+  font-size: 15px;
+  color: #c7a863;
+  margin-bottom: 16px;
+}
+
+.divider-wrap {
+  width: 100%;
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.divider {
+  width: 100%;
+  height: 2px;
+  background-color: rgba(247, 211, 131, 0.3);
+  border: none;
+}
+
+.divider-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f7d383, transparent);
+  animation: scanLine 2.5s infinite ease-in-out;
+}
+
+.info-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.info-group p {
+  font-size: 15px;
+  color: #f7d383;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ===== 背景幾何圖形 ===== */
+.front-shape-top, .bg-shape-top {
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(247, 211, 131, 0.4);
+  border-radius: 30px;
+  transform: rotate(15deg);
+  pointer-events: none;
+}
+
+/* 正面右下幾何方塊 (修正 rorate 拼字錯誤) */
+.front-shape-bottom {
+  position: absolute;
+  bottom: -25px;
+  right: -20px;
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, rgba(247,211,131,0.7) 0%, rgba(199,154,59,0.7) 100%);
+  border-radius: 25px;
+  transform: rotate(35deg);
+  pointer-events: none;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* 背面幾何圖形 */
+.bg-shape-bottom {
+  position: absolute;
+  bottom: -40px;
+  right: -20px;
+  width: 140px;
+  height: 140px;
+  background: linear-gradient(135deg, rgba(247, 211, 131, 0.8) 0%, rgba(199, 154, 59, 0.8) 100%);
+  border-radius: 30px;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.bg-shape-bottom-small {
+  position: absolute;
+  bottom: 85px;
+  right: 100px;
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(135deg, rgba(247, 211, 131, 0.9) 0%, rgba(223, 179, 88, 0.9) 100%);
+  border-radius: 12px;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+/* 🌟 正面右下角 同心圓幾何圖案 */
+.circle-decoration {
+  position: absolute;
+  bottom: -40px;
+  right: -30px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  border: 1px dashed rgba(247, 211, 131, 0.35);
+  box-shadow: 
+    0 0 0 15px rgba(247, 211, 131, 0.03),
+    inset 0 0 0 1px rgba(247, 211, 131, 0.25),
+    inset 0 0 0 25px rgba(247, 211, 131, 0.02);
+  pointer-events: none;
+  z-index: 1;
+  animation: circleRotate 25s linear infinite;
+}
+
+/* ===== 動態效果 ===== */
+@keyframes rotateGlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes scanLine {
+  0% { left: -80px; }
+  100% { left: 100%; }
+}
+
+@keyframes circleRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.floating-shape-1 {
+  animation: floatSlow 6s ease-in-out infinite alternate;
+}
+
+.floating-shape-2 {
+  animation: floatReverse 7s ease-in-out infinite alternate;
+}
+
+@keyframes floatSlow {
+  0% { transform: translateY(0px) rotate(15deg); }
+  100% { transform: translateY(-12px) rotate(22deg); }
+}
+
+@keyframes floatReverse {
+  0% { transform: translateY(0px) rotate(45deg); }
+  100% { transform: translateY(10px) rotate(38deg); }
+}
